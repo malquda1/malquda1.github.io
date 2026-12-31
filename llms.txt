@@ -1,10 +1,10 @@
 # Mohammad Alqudah, PhD
 
-> Principal Applied Scientist at Microsoft (Collab AI Research). Researcher and practitioner specializing in Large Language Models (LLMs), Agent-Mediated Collaboration, Human-Computer Interaction (HCI), and Multimodal Spatiotemporal Machine Learning.
+> Principal Applied Science Manager at Microsoft (Collab AI Research). Researcher and engineering leader specializing in Recursive Self-Improvement (RSI), Multi-Party Collaborative AI, Agent Orchestration, and Multimodal Spatiotemporal Machine Learning.
 
 ## Core Information
 - **Full Name**: Mohammad K. Alqudah, PhD
-- **Current Position**: Principal Applied Scientist at Microsoft
+- **Current Position**: Principal Applied Science Manager at Microsoft
 - **Organization**: Collab AI Research, Microsoft Corporation
 - **Website**: https://malquda1.github.io/
 - **Google Scholar**: https://scholar.google.com/citations?hl=en&user=NmyJed4AAAAJ&view_op=list_works&sortby=pubdate

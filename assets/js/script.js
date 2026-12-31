@@ -504,4 +504,30 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // 8. TL;DR / ELI5 Per-Card & Global Mode Toggle
+  const setCardMode = (card, mode) => {
+    card.querySelectorAll('.tldr-mode-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tldrMode === mode);
+    });
+    card.querySelectorAll('.tldr-copy').forEach((p) => {
+      p.classList.toggle('hidden', p.dataset.tldrContent !== mode);
+    });
+  };
+
+  document.querySelectorAll('.tldr-card').forEach((card) => {
+    card.querySelectorAll('.tldr-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setCardMode(card, btn.dataset.tldrMode));
+    });
+  });
+
+  document.querySelectorAll('[data-tldr-global]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.tldrGlobal;
+      document.querySelectorAll('[data-tldr-global]').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+      document.querySelectorAll('.tldr-card').forEach((card) => setCardMode(card, mode));
+    });
+  });
 });

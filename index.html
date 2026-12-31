@@ -132,7 +132,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261126">
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261231">
 </head>
 
 <body>
@@ -164,6 +164,9 @@
           </li>
           <li class="navbar-item">
             <button class="navbar-link" data-nav-link="lineage">Lineage</button>
+          </li>
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="tldr">TL;DR</button>
           </li>
           <li class="navbar-item">
             <button class="navbar-link" data-nav-link="travel">Travel & Life</button>
@@ -2606,8 +2609,133 @@
                 </div>
                 <span class="lineage-meta">Temple University · 2023</span>
               </div>
-              <p class="lineage-note">Ph.D. in Computer Science (Machine Learning) · Principal Applied Scientist at Microsoft.</p>
+              <p class="lineage-note">Ph.D. in Computer Science (Machine Learning) · Principal Applied Science Manager at Microsoft.</p>
             </div>
+          </div>
+        </section>
+
+      </article>
+
+      <!-- ==========================================
+           #TL;DR / ELI5 FIELD NOTES PAGE
+      =========================================== -->
+      <article class="page-section" data-page="tldr">
+
+        <section class="hero-card">
+          <div class="badge-pill">
+            <ion-icon name="bulb-outline"></ion-icon>
+            <span>Field Notes · ELI5 &amp; Tech TL;DR</span>
+          </div>
+          <h2 class="hero-headline">
+            Big ideas in <span class="text-gradient">30 seconds</span>—without the jargon.
+          </h2>
+          <p class="hero-bio">
+            Short, practitioner-first notes on how multi-party AI agents learn, behave in groups, and earn human attention. Flip any card between <strong>ELI5</strong> and <strong>Tech TL;DR</strong>.
+          </p>
+        </section>
+
+        <section class="section-block">
+          <div class="section-header lineage-header-row">
+            <div>
+              <h3 class="section-title">Concept Cards</h3>
+              <p class="section-subtitle">Toggle individual cards or switch all at once</p>
+            </div>
+            <div class="lineage-view-toggle" role="tablist" aria-label="Global reading mode">
+              <button class="lineage-toggle-btn active" data-tldr-global="eli5" type="button">All ELI5</button>
+              <button class="lineage-toggle-btn" data-tldr-global="tech" type="button">All Tech TL;DR</button>
+            </div>
+          </div>
+
+          <div class="tldr-grid">
+
+            <!-- Card 1: Proactive AI -->
+            <div class="tldr-card">
+              <div class="tldr-card-top">
+                <span class="tldr-topic-tag">Proactive AI</span>
+                <div class="tldr-mode-switch">
+                  <button class="tldr-mode-btn active" data-tldr-mode="eli5" type="button">ELI5</button>
+                  <button class="tldr-mode-btn" data-tldr-mode="tech" type="button">Tech TL;DR</button>
+                </div>
+              </div>
+              <h4 class="tldr-title">Why an AI shouldn't always answer</h4>
+              <p class="tldr-copy" data-tldr-content="eli5">
+                Imagine a friend in a group chat who replies to <em>every single message</em>, even when nobody asked. You'd mute them in five minutes. A good AI waits until it's actually helpful—and learns to back off when people ignore it.
+              </p>
+              <p class="tldr-copy hidden" data-tldr-content="tech">
+                Agent-initiated behavior needs a cheap feasibility gate, goal detection, and a go/no-go score weighing helpfulness against intrusiveness—then fine-tuning on ignored-suggestion telemetry to protect human attention.
+              </p>
+              <div class="tldr-footer">
+                <span>Shipped in Microsoft Teams</span>
+                <span>12/2024 – 05/2025</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Recursive Self-Improvement -->
+            <div class="tldr-card">
+              <div class="tldr-card-top">
+                <span class="tldr-topic-tag">Self-Improving Agents</span>
+                <div class="tldr-mode-switch">
+                  <button class="tldr-mode-btn active" data-tldr-mode="eli5" type="button">ELI5</button>
+                  <button class="tldr-mode-btn" data-tldr-mode="tech" type="button">Tech TL;DR</button>
+                </div>
+              </div>
+              <h4 class="tldr-title">How an AI teaches itself without breaking rules</h4>
+              <p class="tldr-copy" data-tldr-content="eli5">
+                If a chef changes the recipe every time one customer coughs, the food gets worse. An AI should only keep a self-made change if it genuinely tastes better across many tests—and never violates the kitchen's safety rules.
+              </p>
+              <p class="tldr-copy hidden" data-tldr-content="tech">
+                Enterprise RSI pairs a dynamic rule-guard (blocking edits that violate protected business/RAI rules) with a statistically gated tuner that accepts an edit only when gains beat a measured noise floor with zero regressions.
+              </p>
+              <div class="tldr-footer">
+                <span>Gap-detection recall 46% → 64%</span>
+                <span>2026</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Skill Routing -->
+            <div class="tldr-card">
+              <div class="tldr-card-top">
+                <span class="tldr-topic-tag">Tool &amp; Skill Routing</span>
+                <div class="tldr-mode-switch">
+                  <button class="tldr-mode-btn active" data-tldr-mode="eli5" type="button">ELI5</button>
+                  <button class="tldr-mode-btn" data-tldr-mode="tech" type="button">Tech TL;DR</button>
+                </div>
+              </div>
+              <h4 class="tldr-title">Why one clear rewrite beats 10 tweaks</h4>
+              <p class="tldr-copy" data-tldr-content="eli5">
+                When an assistant keeps grabbing the wrong tool from a messy drawer, labeling the drawer clearly once works better than rearranging it ten times.
+              </p>
+              <p class="tldr-copy hidden" data-tldr-content="tech">
+                Across 80+ production skills, a single specification-grounded rewrite of skill descriptions captures most of the routing accuracy gain while avoiding prompt overfitting (arXiv:2606.30775).
+              </p>
+              <div class="tldr-footer">
+                <span>arXiv:2606.30775</span>
+                <span>06/2026</span>
+              </div>
+            </div>
+
+            <!-- Card 4: Group Social Intelligence -->
+            <div class="tldr-card">
+              <div class="tldr-card-top">
+                <span class="tldr-topic-tag">Group AI</span>
+                <div class="tldr-mode-switch">
+                  <button class="tldr-mode-btn active" data-tldr-mode="eli5" type="button">ELI5</button>
+                  <button class="tldr-mode-btn" data-tldr-mode="tech" type="button">Tech TL;DR</button>
+                </div>
+              </div>
+              <h4 class="tldr-title">Why group AI is harder than 1-on-1 chat</h4>
+              <p class="tldr-copy" data-tldr-content="eli5">
+                Talking one-on-one is easy. Joining a table of six people means knowing <em>who</em> is talking to <em>whom</em>, what's already been decided, and how long your reply should be.
+              </p>
+              <p class="tldr-copy hidden" data-tldr-content="tech">
+                Multi-party collaboration (N people + M agents) requires modeling group theory of mind, adapting reply tone/length/form, and budgeting human attention—not just scaling single-turn intelligence.
+              </p>
+              <div class="tldr-footer">
+                <span>NeurIPS 2026 · ICC Sydney</span>
+                <span>12/2026</span>
+              </div>
+            </div>
+
           </div>
         </section>
 
@@ -2647,7 +2775,7 @@
   </div>
 
   <!-- Custom JS -->
-  <script src="./assets/js/script.js?v=20261126"></script>
+  <script src="./assets/js/script.js?v=20261231"></script>
 
   <!-- Ionicons -->
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>

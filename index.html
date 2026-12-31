@@ -1302,7 +1302,7 @@
                   <ion-icon name="airplane-outline"></ion-icon>
                 </div>
                 <div>
-                  <div class="travel-stat-number">29 Terminals</div>
+                  <div class="travel-stat-number">30 Terminals</div>
                   <div class="travel-stat-label">4 Continents Logged</div>
                 </div>
               </div>
@@ -1387,6 +1387,47 @@
                   <span class="pub-year">2026</span>
                 </div>
                 <p class="travel-photo-desc">The 14th-century stone watchtower in Beyoğlu illuminated with the crescent and star after dusk.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Travel Photo Gallery: Hawaii -->
+        <section class="content-section">
+          <div class="header-with-icon">
+            <div class="section-icon-box">
+              <ion-icon name="sunny-outline"></ion-icon>
+            </div>
+            <div>
+              <h2 class="section-title">Hawaii — Pacific Coastline</h2>
+              <p class="section-desc">Volcanic cliffs, turquoise coves, and trade-wind horizons.</p>
+            </div>
+          </div>
+
+          <div class="travel-gallery-grid">
+            <div class="travel-photo-card" 
+                 data-lightbox-src="./assets/images/travel/hawaii-coast.jpg" 
+                 data-lightbox-title="Hawaii — Volcanic Coastline &amp; Turquoise Cove" 
+                 data-lightbox-desc="Rugged volcanic rock ridges, golden sand, and turquoise Pacific surf along the Hawaiian coast."
+                 tabindex="0" role="button" aria-label="View photo of the Hawaiian coastline">
+              <div class="travel-photo-wrapper">
+                <span class="travel-photo-badge">
+                  <span>🇺🇸</span> Hawaii
+                </span>
+                <div class="travel-photo-zoom" aria-hidden="true">
+                  <ion-icon name="expand-outline"></ion-icon>
+                </div>
+                <img src="./assets/images/travel/thumb-hawaii-coast.jpg" 
+                     alt="Volcanic cliffs and turquoise cove along the Hawaiian coastline" 
+                     class="travel-photo-img" 
+                     loading="lazy">
+              </div>
+              <div class="travel-photo-meta">
+                <div class="travel-photo-title">
+                  <span>Volcanic Coast &amp; Pacific Surf</span>
+                  <span class="pub-year">2026</span>
+                </div>
+                <p class="travel-photo-desc">Volcanic sea cliffs overlooking golden sand and turquoise Pacific waters.</p>
               </div>
             </div>
           </div>
@@ -1611,17 +1652,17 @@
                 </span>
                 <span class="flight-stat-pill">
                   <ion-icon name="navigate-circle-outline"></ion-icon>
-                  <span>29 Terminals</span>
+                  <span>30 Terminals</span>
                 </span>
               </div>
 
               <!-- Region Filter Group -->
               <div class="flight-filter-group" role="tablist" aria-label="Filter airports by region">
-                <button class="flight-filter-btn active" data-flight-filter="all">All (29)</button>
+                <button class="flight-filter-btn active" data-flight-filter="all">All (30)</button>
                 <button class="flight-filter-btn" data-flight-filter="me">Middle East (6)</button>
                 <button class="flight-filter-btn" data-flight-filter="eu">Europe (3)</button>
                 <button class="flight-filter-btn" data-flight-filter="oceania">Oceania (1)</button>
-                <button class="flight-filter-btn" data-flight-filter="us-west">US West (6)</button>
+                <button class="flight-filter-btn" data-flight-filter="us-west">US West (7)</button>
                 <button class="flight-filter-btn" data-flight-filter="us-east">US East &amp; Midwest (13)</button>
               </div>
             </div>
@@ -1634,6 +1675,13 @@
                 <span class="flight-chip-iata">SEA</span>
                 <span class="flight-chip-divider"></span>
                 <span class="flight-chip-city">🇺🇸 Seattle</span>
+              </div>
+
+              <!-- US West / Pacific -->
+              <div class="flight-chip" data-flight-region="us-west" title="Daniel K. Inouye International Airport">
+                <span class="flight-chip-iata">HNL</span>
+                <span class="flight-chip-divider"></span>
+                <span class="flight-chip-city">🇺🇸 Honolulu</span>
               </div>
 
               <!-- Oceania -->

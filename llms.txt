@@ -27,6 +27,7 @@
 5. **Unsupervised Language Model Prompt Optimization for Complex Task Resolution** (Filed May 28, 2025) — Microsoft Corporation.
 
 ## Selected Publications
+- **Learning What to Improve: Group-Level Gap Detection for Self-Evolving Agents** (2026) — arXiv:2612.50973.
 - **A Single Rewrite Suffices: Empirical Lessons from Production Skill Description Optimization** (2026) — arXiv:2606.30775 [cs.CL].
 - **RevieWeaver: Weaving Together Review Insights by Leveraging LLMs and Semantic Similarity** (2025) — *NAACL 2025 Industry Track*.
 - **Enhancing Weather-Related Outage Prediction and Precursor Discovery Through Attention-Based Multi-Level Modeling** (2023) — *IEEE Access*, vol. 11.

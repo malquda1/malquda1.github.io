@@ -37,6 +37,12 @@
 - **Transfer Learning for Event Detection From PMU Measurements With Scarce Labels** (2021) — *IEEE Access*, vol. 9.
 - **Prediction of Solar Radiation Based on Spatial and Temporal Embeddings** (2020) — *HICSS-53*.
 
+## TL;DR & ELI5 Field Notes
+- **Group-Level Gap Detection for Self-Evolving Agents** (`arXiv:2612.50973`): https://malquda1.github.io/tldr/group-level-gap-detection/
+- **Proactive AI: How an Agent Decides Not to Speak**: https://malquda1.github.io/tldr/proactive-ai-when-not-to-speak/
+- **A Single Rewrite Suffices: Production Skill Routing** (`arXiv:2606.30775`): https://malquda1.github.io/tldr/single-rewrite-skill-routing/
+- **Why Group AI Is Harder Than 1-on-1 Chat (NeurIPS 2026)**: https://malquda1.github.io/tldr/group-social-intelligence/
+
 ## Education
 - **Ph.D. in Computer and Information Sciences** — Temple University (Advisor: Prof. Zoran Obradovic).
 - **M.S. in Computer Science** — State University of New York at Binghamton.

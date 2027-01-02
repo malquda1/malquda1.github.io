@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proactive AI: Why an Agent Shouldn't Always Answer (TL;DR &amp; ELI5) — Mohammad Alqudah, PhD</title>
+  <meta name="description" content="ELI5 and Tech TL;DR on designing proactive AI agents for group chats: feasibility gates, helpfulness vs. intrusiveness scoring, and learning from ignored suggestions.">
+  <meta name="author" content="Mohammad Alqudah, PhD">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://malquda1.github.io/tldr/proactive-ai-when-not-to-speak/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohammad Alqudah, PhD">
+  <meta property="og:title" content="Proactive AI: Why an Agent Shouldn't Always Answer (TL;DR &amp; ELI5)">
+  <meta property="og:description" content="How agent-initiated behavior balances helpfulness against intrusiveness and learns when to stay quiet in group conversations.">
+  <meta property="og:url" content="https://malquda1.github.io/tldr/proactive-ai-when-not-to-speak/">
+  <meta property="og:image" content="https://malquda1.github.io/assets/images/og-share-card.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Proactive AI: Why an Agent Shouldn't Always Answer (TL;DR &amp; ELI5)">
+  <meta name="twitter:description" content="ELI5 + Tech TL;DR on proactive AI in group chats: helpfulness vs. intrusiveness.">
+  <meta name="twitter:image" content="https://malquda1.github.io/assets/images/og-share-card.png">
+
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20270102-2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Proactive AI: Why an Agent Shouldn't Always Answer (TL;DR & ELI5)",
+        "description": "How proactive AI agents decide when to speak in multi-party conversations without interrupting human attention.",
+        "datePublished": "2026-12-31T00:00:00-08:00",
+        "dateModified": "2027-01-02T12:14:14-08:00",
+        "author": {
+          "@type": "Person",
+          "name": "Mohammad Alqudah",
+          "url": "https://malquda1.github.io/"
+        },
+        "mainEntityOfPage": "https://malquda1.github.io/tldr/proactive-ai-when-not-to-speak/",
+        "about": ["Proactive AI", "Human Attention", "Collaborative AI", "Microsoft Teams"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://malquda1.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "TL;DR", "item": "https://malquda1.github.io/#tldr" },
+          { "@type": "ListItem", "position": 3, "name": "Proactive AI", "item": "https://malquda1.github.io/tldr/proactive-ai-when-not-to-speak/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Mohammad Alqudah<span class="brand-phd">, PhD</span></span>
+      </a>
+      <div class="header-actions">
+        <a href="../../#tldr" class="btn-cta">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+          <span>All TL;DRs</span>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle Dark/Light Mode">
+          <ion-icon name="sunny-outline" class="sun-icon"></ion-icon>
+          <ion-icon name="moon-outline" class="moon-icon"></ion-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tldr-article-shell">
+    <nav class="tldr-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">Home</a>
+      <span>/</span>
+      <a href="../../#tldr">TL;DR</a>
+      <span>/</span>
+      <span>Proactive AI</span>
+    </nav>
+
+    <article class="tldr-article-card">
+      <div class="tldr-article-meta">
+        <span class="tldr-topic-tag">Proactive AI</span>
+        <span>Shipped in Microsoft Teams</span>
+        <span>·</span>
+        <span>2 min read</span>
+      </div>
+
+      <h1 class="tldr-article-title">Proactive AI: How an Agent Decides <em>Not</em> to Speak</h1>
+
+      <div class="tldr-dual-box tldr-card">
+        <div class="tldr-dual-header">
+          <span class="tldr-dual-label">30-Second Summary</span>
+          <div class="tldr-mode-switch">
+            <button class="tldr-mode-btn active" data-tldr-mode="eli5" type="button">ELI5</button>
+            <button class="tldr-mode-btn" data-tldr-mode="tech" type="button">Tech TL;DR</button>
+          </div>
+        </div>
+        <p class="tldr-copy" data-tldr-content="eli5">
+          Imagine a friend in a group chat who replies to <em>every single message</em>, even when nobody asked. You'd mute them in five minutes. A good proactive AI waits until it's genuinely useful—and notices when people ignore it so it speaks less next time.
+        </p>
+        <p class="tldr-copy hidden" data-tldr-content="tech">
+          Production agent-initiated behavior is a funnel: a cheap <strong>feasibility check</strong> filters out noise at minimal cost, <strong>goal detection</strong> identifies actionable group intent, and a <strong>go/no-go score</strong> weighs expected helpfulness against intrusiveness—continuously learning from ignored suggestions.
+        </p>
+      </div>
+
+      <div class="tldr-diagram-box" aria-label="Proactive AI decision funnel diagram">
+        <svg viewBox="0 0 760 170" role="img" aria-label="Proactive AI funnel: Feasibility Check, Goal Detection, Go/No-Go Score, Speak or Stay Quiet">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+          </defs>
+          <rect x="14" y="40" width="155" height="84" rx="14" fill="rgba(99,102,241,0.14)" stroke="#6366f1" stroke-width="1.5"/>
+          <text x="91" y="76" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">1. Feasibility Gate</text>
+          <text x="91" y="96" text-anchor="middle" fill="#a1a1aa" font-size="11">Cheap filter: is help</text>
+          <text x="91" y="110" text-anchor="middle" fill="#a1a1aa" font-size="11">even possible?</text>
+
+          <line x1="169" y1="82" x2="210" y2="82" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow2)"/>
+
+          <rect x="214" y="40" width="155" height="84" rx="14" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="291" y="76" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">2. Goal Detection</text>
+          <text x="291" y="96" text-anchor="middle" fill="#a1a1aa" font-size="11">What is the group</text>
+          <text x="291" y="110" text-anchor="middle" fill="#a1a1aa" font-size="11">trying to achieve?</text>
+
+          <line x1="369" y1="82" x2="410" y2="82" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow2)"/>
+
+          <rect x="414" y="40" width="165" height="84" rx="14" fill="rgba(168,85,247,0.12)" stroke="#a855f7" stroke-width="1.5"/>
+          <text x="496" y="76" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">3. Go / No-Go Score</text>
+          <text x="496" y="96" text-anchor="middle" fill="#a1a1aa" font-size="11">Helpfulness vs.</text>
+          <text x="496" y="110" text-anchor="middle" fill="#a1a1aa" font-size="11">Intrusiveness</text>
+
+          <line x1="579" y1="68" x2="620" y2="54" stroke="#10b981" stroke-width="2" marker-end="url(#arrow2)"/>
+          <line x1="579" y1="96" x2="620" y2="112" stroke="#71717a" stroke-width="2" marker-end="url(#arrow2)"/>
+
+          <rect x="624" y="28" width="122" height="44" rx="10" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="685" y="55" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Speak (Help)</text>
+
+          <rect x="624" y="90" width="122" height="44" rx="10" fill="rgba(113,113,122,0.14)" stroke="#71717a" stroke-width="1.5"/>
+          <text x="685" y="117" text-anchor="middle" fill="#a1a1aa" font-size="12" font-weight="700">Stay Quiet</text>
+        </svg>
+      </div>
+
+      <h2 class="tldr-section-h2">The Hidden Signal: Silence Is Feedback</h2>
+      <p class="tldr-prose">
+        In reactive chat, users explicitly thumbs-up or thumbs-down an answer. In proactive group AI, users rarely scold an agent—they simply <strong>ignore it</strong>. Treating ignored suggestions as negative preference data lets proactive models calibrate timing and preserve human attention.
+      </p>
+    </article>
+
+    <section>
+      <div class="tldr-next-grid">
+        <a class="tldr-next-card" href="../group-level-gap-detection/">
+          <span>arXiv:2612.50973 · Self-Evolving Agents</span>
+          <strong>Group-Level Gap Detection →</strong>
+        </a>
+        <a class="tldr-next-card" href="../group-social-intelligence/">
+          <span>NeurIPS 2026 · Group AI</span>
+          <strong>Why group AI is harder than 1-on-1 chat →</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="../../assets/js/script.js?v=20270102-2"></script>
+</body>
+
+</html>

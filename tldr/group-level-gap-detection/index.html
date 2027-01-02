@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group-Level Gap Detection for Self-Evolving Agents (TL;DR &amp; ELI5) — Mohammad Alqudah, PhD</title>
+  <meta name="description" content="ELI5 and Tech TL;DR of arXiv:2612.50973 (Learning What to Improve): how self-evolving AI agents learn what counts as a gap from multi-person group activity (+38.2% production recall).">
+  <meta name="author" content="Mohammad Alqudah, PhD">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://malquda1.github.io/tldr/group-level-gap-detection/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohammad Alqudah, PhD">
+  <meta property="og:title" content="Group-Level Gap Detection for Self-Evolving Agents (TL;DR &amp; ELI5)">
+  <meta property="og:description" content="How self-evolving AI agents discover unmet group needs directly from multi-party activity—raising production gap-detection recall by +38.2% (arXiv:2612.50973).">
+  <meta property="og:url" content="https://malquda1.github.io/tldr/group-level-gap-detection/">
+  <meta property="og:image" content="https://malquda1.github.io/assets/images/og-share-card.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Group-Level Gap Detection for Self-Evolving Agents (TL;DR &amp; ELI5)">
+  <meta name="twitter:description" content="ELI5 + Tech TL;DR of arXiv:2612.50973: +38.2% production recall in group-level gap detection.">
+  <meta name="twitter:image" content="https://malquda1.github.io/assets/images/og-share-card.png">
+
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20270102-2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Learning What to Improve: Group-Level Gap Detection for Self-Evolving Agents (TL;DR & ELI5)",
+        "description": "ELI5 and technical summary of arXiv:2612.50973 on learning a revisable gap definition from multi-party group activity.",
+        "datePublished": "2026-12-31T00:00:00-08:00",
+        "dateModified": "2027-01-02T12:14:14-08:00",
+        "author": {
+          "@type": "Person",
+          "name": "Mohammad Alqudah",
+          "url": "https://malquda1.github.io/"
+        },
+        "mainEntityOfPage": "https://malquda1.github.io/tldr/group-level-gap-detection/",
+        "about": ["Self-Evolving Agents", "Recursive Self-Improvement", "Group-Level Gap Detection", "Collaborative AI"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://malquda1.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "TL;DR", "item": "https://malquda1.github.io/#tldr" },
+          { "@type": "ListItem", "position": 3, "name": "Group-Level Gap Detection", "item": "https://malquda1.github.io/tldr/group-level-gap-detection/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Mohammad Alqudah<span class="brand-phd">, PhD</span></span>
+      </a>
+      <div class="header-actions">
+        <a href="../../#tldr" class="btn-cta">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+          <span>All TL;DRs</span>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle Dark/Light Mode">
+          <ion-icon name="sunny-outline" class="sun-icon"></ion-icon>
+          <ion-icon name="moon-outline" class="moon-icon"></ion-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tldr-article-shell">
+    <nav class="tldr-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">Home</a>
+      <span>/</span>
+      <a href="../../#tldr">TL;DR</a>
+      <span>/</span>
+      <span>Group-Level Gap Detection</span>
+    </nav>
+
+    <article class="tldr-article-card">
+      <div class="tldr-article-meta">
+        <span class="tldr-topic-tag">Self-Evolving Agents</span>
+        <span>arXiv:2612.50973</span>
+        <span>·</span>
+        <span>12/2026</span>
+        <span>·</span>
+        <span>2 min read</span>
+      </div>
+
+      <h1 class="tldr-article-title">Learning What to Improve: Group-Level Gap Detection for Self-Evolving Agents</h1>
+
+      <div class="tldr-dual-box tldr-card">
+        <div class="tldr-dual-header">
+          <span class="tldr-dual-label">30-Second Summary</span>
+          <div class="tldr-mode-switch">
+            <button class="tldr-mode-btn active" data-tldr-mode="eli5" type="button">ELI5</button>
+            <button class="tldr-mode-btn" data-tldr-mode="tech" type="button">Tech TL;DR</button>
+          </div>
+        </div>
+        <p class="tldr-copy" data-tldr-content="eli5">
+          Imagine an assistant helping a 10-person team. Nobody ever sends one neat email saying <em>&ldquo;Here is the exact skill you're missing.&rdquo;</em> Instead, clues are scattered across dozens of chats. Rather than guessing from scratch each time, the agent learns a living checklist of <strong>what actually counts as a real gap for this team</strong>—and updates that checklist as the team works.
+        </p>
+        <p class="tldr-copy hidden" data-tldr-content="tech">
+          Self-evolving agents usually assume an explicit reward or test signal telling them what to fix. In multi-party group work, evidence of a shortfall is spread across people and threads. We formulate <strong>group-level gap detection</strong> and learn a readable, revisable <em>gap definition</em> via an insight extractor, refiner, and update policy—raising mean recall by <strong>+14.8%</strong> on synthetic data and <strong>+38.2%</strong> on production conversations across four detector models.
+        </p>
+      </div>
+
+      <div class="tldr-key-stats">
+        <div class="tldr-stat-box">
+          <div class="tldr-stat-val">+38.2%</div>
+          <div class="tldr-stat-lbl">Mean recall gain on production conversations</div>
+        </div>
+        <div class="tldr-stat-box">
+          <div class="tldr-stat-val">+14.8%</div>
+          <div class="tldr-stat-lbl">Mean recall gain on gold-labeled synthetic corpus</div>
+        </div>
+        <div class="tldr-stat-box">
+          <div class="tldr-stat-val">4 Models</div>
+          <div class="tldr-stat-lbl">Consistent improvements across detector backbones</div>
+        </div>
+      </div>
+
+      <div class="tldr-diagram-box" aria-label="Group-Level Gap Detection loop diagram">
+        <svg viewBox="0 0 760 190" role="img" aria-label="Flow from Group Activity to Insight Extractor, Refiner, Update Policy, and Living Gap Definition">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+          </defs>
+          <rect x="12" y="45" width="150" height="86" rx="14" fill="rgba(99,102,241,0.14)" stroke="#6366f1" stroke-width="1.5"/>
+          <text x="87" y="82" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Group Activity</text>
+          <text x="87" y="102" text-anchor="middle" fill="#a1a1aa" font-size="11">Multi-party chats</text>
+          <text x="87" y="116" text-anchor="middle" fill="#a1a1aa" font-size="11">&amp; weak feedback</text>
+
+          <line x1="162" y1="88" x2="204" y2="88" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="208" y="45" width="160" height="86" rx="14" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="288" y="82" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Insight Extractor</text>
+          <text x="288" y="102" text-anchor="middle" fill="#a1a1aa" font-size="11">Finds recurring</text>
+          <text x="288" y="116" text-anchor="middle" fill="#a1a1aa" font-size="11">unmet needs</text>
+
+          <line x1="368" y1="88" x2="410" y2="88" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="414" y="45" width="150" height="86" rx="14" fill="rgba(168,85,247,0.12)" stroke="#a855f7" stroke-width="1.5"/>
+          <text x="489" y="82" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Refiner + Gate</text>
+          <text x="489" y="102" text-anchor="middle" fill="#a1a1aa" font-size="11">Update policy</text>
+          <text x="489" y="116" text-anchor="middle" fill="#a1a1aa" font-size="11">decides adoption</text>
+
+          <line x1="564" y1="88" x2="606" y2="88" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="610" y="45" width="138" height="86" rx="14" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="679" y="82" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Gap Definition</text>
+          <text x="679" y="102" text-anchor="middle" fill="#a1a1aa" font-size="11">Readable criterion</text>
+          <text x="679" y="116" text-anchor="middle" fill="#a1a1aa" font-size="11">for self-evolution</text>
+
+          <path d="M 679 131 C 679 172, 288 172, 288 135" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+          <text x="484" y="168" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">Guides next detection &amp; skill-evolution cycle</text>
+        </svg>
+      </div>
+
+      <h2 class="tldr-section-h2">Why It Matters in Production</h2>
+      <p class="tldr-prose">
+        Most work on recursive self-improvement (RSI) starts <em>after</em> someone hands the agent a clean benchmark or unit test. In real enterprise group chats, the hardest part comes earlier: deciding <strong>what is worth improving</strong>. Making the gap criterion explicit, readable, and gated lets humans inspect it—and makes downstream skill creation far more reliable.
+      </p>
+
+      <div class="pub-actions">
+        <a href="https://arxiv.org/abs/2612.50973" target="_blank" rel="noopener" class="pub-chip">
+          <ion-icon name="document-text-outline"></ion-icon>
+          <span>Read on arXiv (2612.50973)</span>
+        </a>
+        <a href="https://arxiv.org/pdf/2612.50973" target="_blank" rel="noopener" class="pub-chip">
+          <ion-icon name="download-outline"></ion-icon>
+          <span>Download PDF</span>
+        </a>
+      </div>
+    </article>
+
+    <section>
+      <div class="tldr-next-grid">
+        <a class="tldr-next-card" href="../proactive-ai-when-not-to-speak/">
+          <span>Next TL;DR · Proactive AI</span>
+          <strong>Why an AI shouldn't always answer →</strong>
+        </a>
+        <a class="tldr-next-card" href="../single-rewrite-skill-routing/">
+          <span>arXiv:2606.30775 · Skill Routing</span>
+          <strong>Why one clear rewrite beats 10 tweaks →</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="../../assets/js/script.js?v=20270102-2"></script>
+</body>
+
+</html>

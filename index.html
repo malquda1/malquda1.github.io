@@ -118,7 +118,7 @@
         "@id": "https://malquda1.github.io/#profile",
         "url": "https://malquda1.github.io/",
         "name": "Mohammad Alqudah — Profile",
-        "dateModified": "2027-01-01T15:41:14-08:00",
+        "dateModified": "2027-01-02T12:14:14-08:00",
         "mainEntity": {
           "@id": "https://malquda1.github.io/#person"
         }
@@ -133,7 +133,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=20270102">
+  <link rel="stylesheet" href="./assets/css/style.css?v=20270102-2">
 </head>
 
 <body>
@@ -158,6 +158,9 @@
             <button class="navbar-link active" data-nav-link="about">About</button>
           </li>
           <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="tldr">TL;DR</button>
+          </li>
+          <li class="navbar-item">
             <button class="navbar-link" data-nav-link="experience">Experience</button>
           </li>
           <li class="navbar-item">
@@ -165,9 +168,6 @@
           </li>
           <li class="navbar-item">
             <button class="navbar-link" data-nav-link="lineage">Lineage</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link="tldr">TL;DR</button>
           </li>
           <li class="navbar-item">
             <button class="navbar-link" data-nav-link="travel">Travel & Life</button>
@@ -374,6 +374,34 @@
           </div>
         </section>
 
+        <!-- Featured TL;DR / ELI5 Callout -->
+        <section class="section-block">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">TL;DR &amp; ELI5 Field Notes</h3>
+              <p class="section-subtitle">30-second plain-English + technical explainers from production AI research</p>
+            </div>
+            <button class="text-link-btn" data-jump-page="tldr">
+              <span>Explore interactive TL;DRs</span>
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+          </div>
+          <div class="tldr-next-grid">
+            <a class="tldr-next-card" href="./tldr/group-level-gap-detection/">
+              <span>arXiv:2612.50973 · +38.2% Recall</span>
+              <strong>Group-Level Gap Detection for Self-Evolving Agents →</strong>
+            </a>
+            <a class="tldr-next-card" href="./tldr/proactive-ai-when-not-to-speak/">
+              <span>Proactive AI · Teams</span>
+              <strong>How an AI Decides Not to Speak →</strong>
+            </a>
+            <a class="tldr-next-card" href="./tldr/single-rewrite-skill-routing/">
+              <span>arXiv:2606.30775 · Skill Routing</span>
+              <strong>Why One Clear Rewrite Beats 10 Tweaks →</strong>
+            </a>
+          </div>
+        </section>
+
         <!-- Featured Recent Publication Callout -->
         <section class="section-block">
           <div class="section-header">
@@ -401,6 +429,10 @@
               Studies group-level gap detection for self-evolving agents serving multi-person groups, learning a readable, revisable gap definition directly from group activity—increasing mean recall by 14.8% on synthetic data and 38.2% on production conversations across four detector models.
             </p>
             <div class="pub-actions">
+              <a href="./tldr/group-level-gap-detection/" class="pub-chip">
+                <ion-icon name="bulb-outline"></ion-icon>
+                <span>30-sec TL;DR</span>
+              </a>
               <a href="https://arxiv.org/abs/2612.50973" target="_blank" rel="noopener" class="pub-chip">
                 <ion-icon name="document-text-outline"></ion-icon>
                 <span>arXiv:2612.50973</span>
@@ -429,6 +461,10 @@
               Investigates automated skill description optimization pipelines for enterprise AI agents, addressing skill collision in LLM query routing and demonstrating through systematic ablation that a single targeted LLM rewrite using false-positive and false-negative cases captures the bulk of production routing improvements.
             </p>
             <div class="pub-actions">
+              <a href="./tldr/single-rewrite-skill-routing/" class="pub-chip">
+                <ion-icon name="bulb-outline"></ion-icon>
+                <span>30-sec TL;DR</span>
+              </a>
               <a href="https://arxiv.org/abs/2606.30775" target="_blank" rel="noopener" class="pub-chip">
                 <ion-icon name="document-text-outline"></ion-icon>
                 <span>arXiv:2606.30775</span>
@@ -2731,29 +2767,29 @@
               </p>
               <div class="tldr-footer">
                 <span>Shipped in Microsoft Teams</span>
-                <span>12/2024 – 05/2025</span>
+                <a class="tldr-read-link" href="./tldr/proactive-ai-when-not-to-speak/">Full TL;DR &amp; diagram →</a>
               </div>
             </div>
 
             <!-- Card 2: Recursive Self-Improvement -->
             <div class="tldr-card">
               <div class="tldr-card-top">
-                <span class="tldr-topic-tag">Self-Improving Agents</span>
+                <span class="tldr-topic-tag">Self-Evolving Agents</span>
                 <div class="tldr-mode-switch">
                   <button class="tldr-mode-btn active" data-tldr-mode="eli5" type="button">ELI5</button>
                   <button class="tldr-mode-btn" data-tldr-mode="tech" type="button">Tech TL;DR</button>
                 </div>
               </div>
-              <h4 class="tldr-title">How an AI teaches itself without breaking rules</h4>
+              <h4 class="tldr-title">Learning What to Improve in Group AI</h4>
               <p class="tldr-copy" data-tldr-content="eli5">
-                If a chef changes the recipe every time one customer coughs, the food gets worse. An AI should only keep a self-made change if it genuinely tastes better across many tests—and never violates the kitchen's safety rules.
+                When an assistant helps a 10-person team, clues about what it's missing are scattered across dozens of chats. Instead of guessing, the agent learns a living checklist of what actually counts as a real gap—and never breaks the team's safety rules.
               </p>
               <p class="tldr-copy hidden" data-tldr-content="tech">
-                Enterprise RSI pairs a dynamic rule-guard (blocking edits that violate protected business/RAI rules) with a statistically gated tuner that accepts an edit only when gains beat a measured noise floor with zero regressions.
+                Learning a readable, revisable gap definition directly from multi-party group activity raises mean gap-detection recall by +14.8% on synthetic data and +38.2% on production conversations across four detector models (arXiv:2612.50973).
               </p>
               <div class="tldr-footer">
-                <span>Gap-detection recall 46% → 64%</span>
-                <span>2026</span>
+                <span>arXiv:2612.50973 · 12/2026</span>
+                <a class="tldr-read-link" href="./tldr/group-level-gap-detection/">Full TL;DR &amp; diagram →</a>
               </div>
             </div>
 
@@ -2774,8 +2810,8 @@
                 Across 80+ production skills, a single specification-grounded rewrite of skill descriptions captures most of the routing accuracy gain while avoiding prompt overfitting (arXiv:2606.30775).
               </p>
               <div class="tldr-footer">
-                <span>arXiv:2606.30775</span>
-                <span>06/2026</span>
+                <span>arXiv:2606.30775 · 06/2026</span>
+                <a class="tldr-read-link" href="./tldr/single-rewrite-skill-routing/">Full TL;DR →</a>
               </div>
             </div>
 
@@ -2797,7 +2833,7 @@
               </p>
               <div class="tldr-footer">
                 <span>NeurIPS 2026 · ICC Sydney</span>
-                <span>12/2026</span>
+                <a class="tldr-read-link" href="./tldr/group-social-intelligence/">Full TL;DR →</a>
               </div>
             </div>
 
@@ -2840,7 +2876,7 @@
   </div>
 
   <!-- Custom JS -->
-  <script src="./assets/js/script.js?v=20261231"></script>
+  <script src="./assets/js/script.js?v=20270102-2"></script>
 
   <!-- Ionicons -->
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>

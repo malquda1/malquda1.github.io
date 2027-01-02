@@ -39,7 +39,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const jumpButtons = document.querySelectorAll('[data-jump-page]');
   const brandLink = document.querySelector('[data-nav-target]');
 
-  const switchPage = (targetPage) => {
+  const switchPage = (targetPage, updateHash = true) => {
+    const validPage = Array.from(pages).some((p) => p.dataset.page === targetPage);
+    if (!validPage) return;
+
     pages.forEach((page) => {
       const isMatch = page.dataset.page === targetPage;
       page.classList.toggle('active', isMatch);
@@ -50,8 +53,24 @@ document.addEventListener('DOMContentLoaded', () => {
       link.classList.toggle('active', isMatch);
     });
 
+    if (updateHash && window.history && window.history.replaceState) {
+      const newHash = targetPage === 'about' ? '' : `#${targetPage}`;
+      window.history.replaceState(null, '', `${window.location.pathname}${newHash}`);
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  // Deep-link support via URL hash (e.g., /#tldr, /#lineage, /#publications)
+  const initialHash = window.location.hash.replace('#', '').trim();
+  if (initialHash) {
+    switchPage(initialHash, false);
+  }
+
+  window.addEventListener('hashchange', () => {
+    const nextHash = window.location.hash.replace('#', '').trim() || 'about';
+    switchPage(nextHash, false);
+  });
 
   navLinks.forEach((link) => {
     link.addEventListener('click', () => {

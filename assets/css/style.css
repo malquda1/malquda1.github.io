@@ -1388,6 +1388,13 @@ img {
   }
 }
 
+@media (max-width: 1080px) {
+  .navbar-link {
+    padding: 7px 13px;
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 680px) {
   .header-inner {
     height: auto;
@@ -1400,11 +1407,20 @@ img {
     width: 100%;
     display: flex;
     justify-content: center;
+    border-radius: 16px;
+    padding: 6px;
   }
 
   .navbar-list {
     width: 100%;
-    justify-content: space-around;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .navbar-link {
+    padding: 6px 11px;
+    font-size: 12.5px;
   }
 
   .pillars-grid {
@@ -2364,7 +2380,7 @@ img {
 
 .tldr-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 18px;
 }
 
